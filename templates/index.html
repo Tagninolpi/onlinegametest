@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Minimal Game</title>
+  <script src="https://cdn.socket.io/4.5.4/socket.io.min.js"></script>
+</head>
+<body>
+  <h2>Choose a button:</h2>
+  <button onclick="sendClick('button1')">Button 1</button>
+  <button onclick="sendClick('button2')">Button 2</button>
+
+  <p id="log"></p>
+
+  <script>
+    const socket = io();
+
+    function sendClick(button) {
+      socket.emit("button_click", {button: button});
+    }
+
+    socket.on("update", (data) => {
+      document.getElementById("log").innerHTML += `<br>Someone clicked: ${data.button}`;
+    });
+  </script>
+</body>
+</html>
